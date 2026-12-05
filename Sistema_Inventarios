@@ -1,0 +1,36 @@
+
+# Camilo Andres Rodriguez 
+# Fase 5- Evaluación Final POA
+# Grupo 213022B_2204
+# 1. Matriz de inventario: [Código, Nombre, Stock actual, Stock mínimo requerido]
+inventario = [
+    ["A001", "Teclado inalambrico", 4, 10],
+    ["A002", "Mouse inalámbrico", 15, 12],
+    ["A003", "Monitor 27 pulgadas", 8, 8],
+    ["A004", "Cable HDMI 2.0", 3, 20],
+    ["A005", "Disco SSD 1TB", 2, 6],
+]
+
+
+# 2. Módulo para calcular la cantidad exacta a pedir por artículo
+def calcular_cantidad_a_pedir(articulo: list) -> int:
+    """Calcula cuántas unidades deben solicitarse para un artículo."""
+    _, _, stock_actual, stock_minimo = articulo
+
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+# 3. Generación y visualización de la salida
+def mostrar_reporte_reabastecimiento(matriz_inventario: list) -> None:
+    """Muestra el nombre de cada artículo y la cantidad exacta a solicitar."""
+    print("Reporte de reabastecimiento:")
+    for articulo in matriz_inventario:
+        nombre = articulo[1]
+        cantidad_pedir = calcular_cantidad_a_pedir(articulo)
+        print(f"- {nombre}: {cantidad_pedir} unidades")
+
+
+if __name__ == "__main__":
+    mostrar_reporte_reabastecimiento(inventario)
